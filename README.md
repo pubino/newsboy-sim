@@ -1,6 +1,6 @@
 # Newsboy Problem Simulator
 
-Part of [Vanderbei's Java Simulations](https://github.com/pubino/vanderbei-apps) collection.
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
 
 A Java application for simulating the classic newsvendor (newsboy) problem from operations research. Originally based on Professor Robert Vanderbei, Princeton University.
 
