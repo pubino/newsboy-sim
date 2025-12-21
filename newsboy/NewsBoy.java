@@ -1,17 +1,15 @@
 package newsboy;
 
 import java.awt.*;
-import java.applet.*;
 import java.awt.image.*;
 import java.util.*;
 import java.io.*;
-import java.net.*;
 import java.text.*;
 
 import myutil.*;
 import myutil.Format;
 
-public class NewsBoy extends Applet
+public class NewsBoy extends Panel implements SimApp
 {
 	TextField Lambda;
 	TextField Cost;
@@ -39,6 +37,10 @@ public class NewsBoy extends Applet
 	    add(mc);
 
 	    mc.resize(300,300);
+	}
+
+	public void start() {
+		// No-op for this simulation
 	}
 
         public boolean action(Event evt, Object arg)
