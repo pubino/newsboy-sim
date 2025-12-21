@@ -1,6 +1,6 @@
 # Newsboy Problem Simulator
 
-A Java application for simulating the classic newsvendor (newsboy) problem from operations research. Originally based on Robert Vanderbei's applet code from Princeton University.
+A Java application for simulating the classic newsvendor (newsboy) problem from operations research. Originally based on Professor Robert Vanderbei, Princeton University.
 
 ## Overview
 
