@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Newsboy Problem</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#newsboy-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Newsboy Problem</h1>
+      <p class="intro">Watch the order quantity adjust as new demand arrives. Change the mean demand, cost, or selling price to see how the order responds.</p>
+    </header>
+    <section class="panel" aria-labelledby="chart-title">
+      <h2 id="chart-title">Recent demand</h2>
+      <div class="viewer">
+        <div>
+          <canvas id="plot" width="850" height="510" role="img" aria-label="Histogram of the most recent 500 demand observations"></canvas>
+          <p class="hint key"><span></span> Current order quantity</p>
+          <dl class="facts">
+            <div><dt>Period</dt><dd id="period">—</dd></div>
+            <div><dt>Order quantity</dt><dd id="order">—</dd></div>
+            <div><dt>Latest demand</dt><dd id="demand">—</dd></div>
+            <div><dt>Above order</dt><dd id="above">—</dd></div>
+          </dl>
+        </div>
+        <form id="settings">
+          <fieldset id="inputs" disabled>
+            <legend>Demand and pricing</legend>
+            <div class="form-grid">
+              <label class="field full">Mean demand (λ)<input id="mean" data-initial type="number" min="0.5" max="500" step="any" value="30" required></label>
+              <label class="field">Unit cost<input id="cost" data-initial type="number" min="0.000001" max="1000000000" step="any" value="50" required></label>
+              <label class="field">Selling price<input id="price" data-initial type="number" min="0.000001" max="1000000000" step="any" value="75" required></label>
+              <label class="field full">Seed<input id="seed" data-initial type="number" min="0" max="4294967295" step="1" value="42" required></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button id="play" type="button" disabled>Start</button>
+            <button id="step" type="button" class="secondary" disabled>Step</button>
+            <button id="reset" type="button" class="secondary" disabled>Reset</button>
+          </div>
+          <p class="hint">The simulation keeps the latest 500 observations and caps demand at twice the mean, rounded down. The order adjusts toward the cost-to-price ratio.</p>
+          <p id="status" class="hint" role="status">Loading the Python engine…</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="retry" class="secondary" type="button" hidden>Reload</button>
+        </form>
+      </div>
+    </section>
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/newsboy-sim">Source on GitHub</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

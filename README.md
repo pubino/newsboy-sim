@@ -1,5 +1,19 @@
 # Newsboy Problem Simulator
 
+[Run in your browser](https://pubino.github.io/newsboy-sim/).
+
+The browser port keeps the Java Poisson sampler, capped demand, and
+one-unit ordering rule over the latest 500 observations. Each run is
+seeded and ends after 100,000 periods. Reset starts with empty history
+and replays the same seed. Mean demand must be between 0.5 and 500, and
+unit cost must be positive and at most the selling price.
+
+Preview with `docker-compose up --build preview` on http://localhost:8000.
+Run the Java comparison, Python checks, and Chromium tests with
+`docker-compose run --build --rm test`. Run the JavaScript checks with
+`docker-compose run --build --rm js-check`.
+
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#newsboy-sim).
 
 A Java application for simulating the classic newsvendor (newsboy) problem from operations research. Originally based on Professor Robert Vanderbei, Princeton University.
@@ -12,7 +26,7 @@ The newsvendor problem is a classic inventory management problem that determines
 - Revenue is earned from sales
 - Unsold inventory has no salvage value
 
-The simulator finds the optimal order quantity `x` such that the probability of demand exceeding `x` equals the critical ratio `cost/price`.
+The simulator adjusts the order quantity `x` as the observed demand distribution changes.
 
 ## Parameters
 
@@ -20,7 +34,7 @@ The simulator finds the optimal order quantity `x` such that the probability of 
 - **cost**: Cost per unit ordered
 - **price**: Selling price per unit
 
-The critical fractile solution sets `P(Demand > x) = cost/price`.
+The discrete critical fractile is reached when the cost-to-price ratio lies between the probabilities of demand exceeding and meeting the order quantity.
 
 ## Requirements
 
@@ -61,7 +75,7 @@ The histogram shows the simulated demand distribution with the optimal order qua
 The simulator:
 1. Generates Poisson-distributed random demand values
 2. Maintains a sliding window of recent demand observations
-3. Dynamically adjusts the order quantity to satisfy `P(D > x) = cost/price`
+3. Uses the observed demand counts above and at the order to raise or lower it by one
 4. Visualizes the demand histogram with the current optimal order quantity
 
 ## Project Structure
